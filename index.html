@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Take home pay Scotland</title>
+<meta name="claude:search" content="A take-home pay calculator for employees who pay Scottish Income Tax. Enter gross income, tax code, pension and student loan to see yearly, monthly and weekly take-home pay with a full breakdown. Heather-purple page with layered hills. Also called a salary calculator, net pay calculator or PAYE calculator.">
+<meta name="description" content="Work out your take-home pay in Scotland after Scottish Income Tax, National Insurance, pension and student loan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170e1c);--ink:light-dark(#21142a,#f3eaf6);--soft:light-dark(#655770,#b9a8c4);--line:light-dark(#d9cede,#43304f);--tint:light-dark(#f5edf7,#24172c);--deep:#43204f;--gorse:#f5c62c;--plum:light-dark(#7b3a8f,#c58bd8);--err:light-dark(#b3201c,#ff9a92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2{line-height:1.08;margin:0;font-weight:800;text-wrap:balance}h2{font-size:clamp(25px,4vw,34px)}
+section{padding-block:clamp(32px,5vw,60px)}p{max-width:66ch}a{color:var(--plum)}
+:focus-visible{outline:3px solid var(--gorse);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff;position:relative;overflow:hidden;padding:26px 0 clamp(120px,20vw,200px)}
+header svg{position:absolute;inset:auto 0 0;width:100%;height:clamp(105px,18vw,185px)}
+header .w{position:relative;z-index:1}
+h1{font-size:clamp(25px,4.4vw,40px)}
+#sum{margin:18px 0 0;color:#e8d6ee}
+#big{font-size:clamp(50px,13.5vw,124px);font-weight:800;line-height:1.1;letter-spacing:-.035em;margin:4px 0 6px;color:var(--gorse)}
+.also{display:flex;flex-wrap:wrap;gap:4px 32px;font-size:19px}.also b{font-size:25px}
+</style>
+<header>
+<div class="w">
+<h1>What is my take home pay in Scotland?</h1>
+<p id="sum"></p>
+<div id="big"></div><p style="margin:-4px 0 10px;font-size:19px">take-home pay a year</p>
+<div class="also"><span><b id="mon"></b> a month</span><span><b id="wk"></b> a week</span></div>
+</div>
+<svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#5d2f6c" d="M0 110C110 85 170 30 260 28C340 26 390 95 480 92C580 88 640 10 740 8C850 6 900 88 1000 84C1080 80 1130 50 1200 44V200H0Z"/>
+<path fill="#4f275d" d="M740 8C850 6 900 88 1000 84C940 120 850 90 800 60C780 45 760 25 740 8ZM260 28C340 26 390 95 480 92C420 118 350 95 310 65C290 52 275 40 260 28Z"/>
+<path fill="#7b3a8f" d="M0 150C140 90 260 96 380 130C520 170 640 90 800 104C950 118 1060 150 1200 100V200H0Z"/>
+<path fill="#a35bb5" d="M0 178C180 135 330 165 520 172C740 180 900 140 1200 165V200H0Z"/>
+</svg>
+</header>
+
+<style>
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 36px;margin-top:24px}
+label,legend{font-weight:600;display:block;margin-bottom:5px;padding:0}
+small{font-size:14.5px;color:var(--soft);display:block;margin-top:5px;line-height:1.4}
+input:not([type=checkbox]),select{width:100%;height:50px;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--soft);border-radius:6px;padding:0 12px}
+.pair{display:grid;grid-template-columns:1fr 1.25fr;gap:8px}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px;margin:0;font-weight:400}.chk input{width:24px;height:24px;accent-color:#7b3a8f;flex:none}
+.err{color:var(--err);font-weight:600}.err:empty{display:none}
+#bar{position:sticky;top:0;z-index:5;background:var(--gorse);color:#21142a;padding:9px 0}
+#bar .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<div id="bar"><div class="w"><span><b id="b1"></b> a year</span><span><b id="b2"></b> a month</span></div></div>
+<section><div class="w">
+<h2>Your pay details</h2>
+<p style="margin-bottom:0;color:var(--soft)">Example figures are filled in. Change them to yours and the result updates as you type.</p>
+<form id="f" autocomplete="off">
+<div><label for="year">Tax year</label><select id="year"></select><small id="hy"></small></div>
+<div><label for="gross">Gross income a year (£)</label><input id="gross" inputmode="decimal" value="100,000" aria-describedby="eg"><small class="err" id="eg" role="alert"></small></div>
+<div><label for="code">Tax code (optional)</label><input id="code" placeholder="For example S1257L" autocapitalize="characters" spellcheck="false" aria-describedby="hc ec"><small id="hc">On your payslip. Leave blank to use the standard Personal Allowance.</small><small class="err" id="ec" role="alert"></small></div>
+<div><label for="pen">Pension contribution</label><div class="pair"><input id="pen" inputmode="decimal" value="6" aria-describedby="ep"><select id="unit" aria-label="Pension contribution unit"><option value="pc">% of pay</option><option value="gbp">£ a year</option></select></div><small class="err" id="ep" role="alert"></small></div>
+<div><label for="how">How your pension is taken</label><select id="how"><option value="net">From pay, before tax</option><option value="sac">Salary sacrifice</option></select><small>Salary sacrifice also lowers your National Insurance and loan repayments. Your payslip or employer can confirm which you have.</small></div>
+<div><label for="loan">Student loan</label><select id="loan"><option value="">No student loan</option><option value="1">Plan 1</option><option value="2">Plan 2</option><option value="4">Plan 4 (Scotland)</option><option value="5">Plan 5</option></select><small id="hl"></small></div>
+<div><label class="chk" for="pg"><input type="checkbox" id="pg">I repay a postgraduate loan</label><label class="chk" for="spa"><input type="checkbox" id="spa">I am over State Pension age</label></div>
+</form>
+</div></section>
+
+<style>
+#res{background:var(--tint)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px clamp(28px,5vw,64px)}
+dl{margin:18px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+dd{margin:0;white-space:nowrap}.t{font-weight:800}
+dl h3{font-size:16px;margin:22px 0 2px;color:var(--plum)}
+dl .home{background:var(--deep);color:#fff;border:0;border-radius:6px;padding:14px;margin-top:18px;font-weight:800;font-size:20px}
+.note{background:var(--bg);border-radius:6px;padding:12px 16px;margin:20px 0 0}.note:empty{display:none}
+</style>
+<section id="res"><div class="w">
+<div class="two">
+<div><h2>Yearly breakdown</h2><dl id="dy"></dl></div>
+<div><h2>Monthly breakdown</h2><dl id="dm"></dl></div>
+</div>
+<p class="note" id="note"></p>
+</div></section>
+
+<style>
+#bands{display:grid;gap:16px;margin-top:22px}
+#bands p{display:flex;justify-content:space-between;gap:12px;margin:0;max-width:none}
+#bands small{margin:0}
+#bands i{display:block;height:14px;border-radius:3px;background:var(--plum);margin:5px 0;min-width:2px}
+</style>
+<style>#next{background:var(--gorse);color:#21142a;padding-block:clamp(28px,4vw,48px)}#next p{margin:10px 0 0}#nx{font-size:clamp(20px,3vw,26px);font-weight:600}</style>
+<section id="next" hidden><div class="w">
+<h2 id="nh"></h2><p id="nx"></p><p id="nn"></p>
+</div></section>
+<section><div class="w">
+<h2>Your Income Tax, band by band</h2>
+<div id="bands"></div>
+</div></section>
+
+<style>footer{background:var(--deep);color:#f0e2f4;padding:clamp(32px,5vw,56px) 0}footer a{color:var(--gorse)}footer li{margin-bottom:8px;max-width:66ch}footer ul{padding-left:20px}</style>
+<footer><div class="w">
+<h2>How this is worked out</h2>
+<ul>
+<li>It covers one job, taxed through PAYE, for someone who pays Scottish Income Tax for the whole year.</li>
+<li>Student and postgraduate loan repayments come out of your pay. They do not reduce your taxable income.</li>
+<li>If you leave the tax code blank and earn over £100,000 after pension contributions, your Personal Allowance falls by £1 for every £2 above that.</li>
+<li>If your pension provider claims tax relief for you (relief at source), your result will differ.</li>
+<li>Payroll rounds each payday, so your payslip can differ by a few pounds. Monthly and weekly figures are the yearly figure divided by 12 and 52.</li>
+</ul>
+<p>Rates come from HMRC and the Scottish Government: <span id="src"></span>. Checked <span id="chk"></span>.</p>
+<p>This is an independent estimate, not an HMRC service or tax advice. Your figures stay in your browser and are not sent to us.</p>
+</div></footer>
+
+<script src="rates.js"></script>
+<script>
+/*ENGINE*/
+const NAMES=['Starter','Basic','Intermediate','Higher','Advanced','Top'],RATES=[.19,.20,.21,.42,.45,.48];
+const r2=n=>Math.round((n+1e-9)*100)/100;
+function readCode(s){
+ s=s.toUpperCase().replace(/[\s\/]/g,'').replace(/(W1|M1|X)$/,'');
+ if(!s)return null;
+ if(s[0]==='C')return{err:'Codes starting with C are for Wales. This calculator covers Scotland only.'};
+ const S=s[0]==='S',c=S?s.slice(1):s;let m;
+ if(c==='NT')return{flat:-1};
+ if(c==='BR')return{flat:1,noS:!S};
+ if(m=c.match(/^D([0-3])$/))return S?{flat:+m[1]+2}:{err:'Scottish codes start with S, for example SD0.'};
+ if(c==='0T')return{free:0,noS:!S};
+ if(m=c.match(/^(\d{1,4})[LMNT]$/))return{free:+m[1]?+m[1]*10+9:0,noS:!S};
+ if(m=c.match(/^K(\d{1,4})$/))return{free:-(m[1]*10+9),noS:!S};
+ return{err:'Check your tax code. It should look like S1257L.'};
+}
+function calc({year,gross,pension,how,code,loan,pg,spa}){
+ const Y=YEARS[year],after=gross-pension,niPay=how==='sac'?after:gross;
+ let allow=code&&'free'in code?code.free:Math.max(0,Y.pa-Math.floor(Math.max(0,after-100000)/2));
+ let bands=[],taxable,tax=0;
+ if(code&&'flat'in code){
+  allow=0;taxable=code.flat<0?0:Math.floor(after);
+  if(taxable){tax=r2(taxable*RATES[code.flat]);bands=[{n:NAMES[code.flat],r:RATES[code.flat],amt:taxable,tax}]}
+ }else{
+  taxable=Math.floor(Math.max(0,after-allow));let lo=0;
+  RATES.forEach((r,i)=>{const hi=Y.limits[i]??Infinity,amt=Math.max(0,Math.min(taxable,hi)-lo);if(amt)bands.push({n:NAMES[i],r,amt,tax:r2(amt*r)});tax+=amt*r;lo=hi});
+  tax=r2(tax);
+ }
+ let capped=false;
+ if(allow<0&&tax>after/2){tax=r2(after/2);capped=true}
+ const[pt,uel,a,b]=Y.ni,ni=spa?0:r2(Math.max(0,Math.min(niPay,uel)-pt)*a+Math.max(0,niPay-uel)*b);
+ const th=Y.loans[loan],sl=th?Math.floor(Math.max(0,niPay-th)*.09+1e-9):0,pgl=pg?Math.floor(Math.max(0,niPay-Y.pg)*.06+1e-9):0;
+ return{gross,pension,allow,taxable,bands,tax,ni,sl,pgl,capped,home:r2(gross-pension-tax-ni-sl-pgl)};
+}
+// Tax years start on 6 April, UK time.
+function taxYear(d){const[y,m,day]=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(d).split('-').map(Number);return m>4||m===4&&day>=6?y:y-1}
+/*END*/
+{
+const $=i=>document.getElementById(i),fmt=n=>(n<0?'−':'')+'£'+Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}),
+ whole=n=>'£'+n.toLocaleString('en-GB',{maximumFractionDigits:0}),
+ num=s=>{s=s.replace(/[£,%\s]/g,'');return s===''?0:/^\d*\.?\d+$|^\d+\.$/.test(s)?+s:NaN};
+const lab=y=>y+'/'+String((+y+1)%100).padStart(2,'0'),keys=Object.keys(YEARS).map(Number).sort((a,b)=>b-a),today=taxYear(new Date()),now=YEARS[today]?today:keys[0];
+$('year').innerHTML=keys.map(y=>`<option value="${y}"${y===now?' selected':''}>${lab(y)}${y===today?' (current)':YEARS[y].proposed?' (proposed)':''}</option>`).join('');
+$('src').innerHTML=keys.map(y=>`<a href="${YEARS[y].src}">${lab(y)}</a>`).join(', ');$('chk').textContent=CHECKED;
+const row=(n,v,c='')=>`<div class="${c}"><dt>${n}</dt><dd>${v}</dd></div>`;
+const list=(r,d)=>{const f=n=>fmt(n/d),m=n=>n?'−'+f(n):f(0);return row('Gross income',f(r.gross),'t')
+ +row(r.allow<0?'Added by your K tax code':'Personal Allowance',f(Math.abs(r.allow)))+row('Pension contributions',f(r.pension))+row('Taxable income',f(r.taxable),'t')
+ +'<h3>Statutory deductions</h3>'+row('Scottish Income Tax',m(r.tax))+row('National Insurance',m(r.ni))
+ +'<h3>Other deductions</h3>'+row('Pension contributions',m(r.pension))+row('Student loan',m(r.sl))+row('Postgraduate loan',m(r.pgl))
+ +row('Take-home pay',f(r.home),'home')};
+function draw(){
+ const gross=num($('gross').value),p=num($('pen').value),code=readCode($('code').value),pc=$('unit').value==='pc',pension=r2(pc?gross*p/100:p),year=$('year').value,loan=$('loan').value;
+ const eg=isNaN(gross)?'Enter your income as a number, like 32,000.':gross>1e8?'Enter a smaller amount.':'';
+ const ep=isNaN(p)?'Enter a number, like 6.':!eg&&pension>gross?'Your pension contribution is more than your pay.':'';
+ $('eg').textContent=eg;$('ep').textContent=ep;$('ec').textContent=code?.err||'';
+ $('hl').textContent=YEARS[year].loanNote?.[loan]||'';
+ $('hy').textContent=[YEARS[today]?'':`Rates for ${lab(today)} have not been added yet, so this uses ${lab(now)}.`,YEARS[year].proposed].filter(Boolean).join(' ');
+ const bad=eg||ep||code?.err;
+ $('next').hidden=!!bad||!YEARS[now+1];
+ if(bad){for(const i of['big','mon','wk','b1','b2'])$(i).textContent='£–';$('sum').textContent='Check the details below';$('dy').innerHTML=$('dm').innerHTML=$('bands').innerHTML='';$('note').textContent='Fix the highlighted detail to see your breakdown.';return}
+ const o={year,gross,pension,how:$('how').value,code,loan,pg:$('pg').checked,spa:$('spa').checked},r=calc(o);
+ $('sum').textContent=`Estimated for ${lab(year)} on ${whole(gross)} gross`;
+ $('big').textContent=$('b1').textContent=fmt(r.home);$('mon').textContent=$('b2').textContent=fmt(r.home/12);$('wk').textContent=fmt(r.home/52);
+ $('dy').innerHTML=list(r,1);$('dm').innerHTML=list(r,12);
+ if(YEARS[now+1]){const Y=YEARS[now+1],a=calc({...o,year:now}).home,b=calc({...o,year:now+1}).home,d=r2(b-a);
+  $('nh').textContent=`What changes in April ${now+1}`;
+  $('nx').textContent=d?`On the same pay, you would take home ${fmt(Math.abs(d))} ${d>0?'more':'less'} a year: ${fmt(b)}, up to 5 April ${now+2}.`:`On the same pay, your take-home pay would stay at ${fmt(b)} a year.`;
+  $('nn').textContent=[Y.proposed,Y.loanNote?.[loan]].filter(Boolean).join(' ')}
+ const N=[];
+ if(code?.noS)N.push('Your code has no S at the start. Scottish taxpayers’ codes start with S, so check HMRC has your address right. This result uses Scottish rates.');
+ if(code?.free>0)N.push(`Your code gives ${whole(code.free)} tax free. HMRC’s calculator shows ${whole(code.free-9)}, but its tax sum uses the extra £9.`);
+ if(code&&'free'in code&&code.free>0&&gross-pension>100000)N.push('Above £100,000 your Personal Allowance shrinks. This result trusts your code; if it is out of date, you may owe more tax.');
+ if(!code&&r.allow<YEARS[year].pa)N.push('Your Personal Allowance is reduced because your income after pension contributions is over £100,000.');
+ if(r.capped)N.push('Tax is limited to half your pay, the most a K code can take.');
+ $('note').textContent=N.join(' ');
+ const mx=Math.max(...r.bands.map(b=>b.tax),1);
+ $('bands').innerHTML=r.bands.map(b=>`<div><p><b>${b.n} rate, ${Math.round(b.r*100)}%</b><b>${fmt(b.tax)}</b></p><i style="width:${b.tax/mx*100}%"></i><small>on ${whole(b.amt)} of your income</small></div>`).join('')||'<p>No Income Tax to pay on these figures.</p>';
+}
+$('f').addEventListener('input',draw);$('f').addEventListener('change',draw);$('f').addEventListener('submit',e=>e.preventDefault());draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
