@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Take home pay Scotland</title>
+<meta name="claude:search" content="A take-home pay calculator for people who pay Scottish Income Tax, as employees or as contractors inside or outside IR35. Enter a salary or contract rate to see yearly, monthly and weekly take-home pay, a full breakdown and how it compares with living in England. Also called a Scottish salary, net pay, PAYE or IR35 calculator.">
+<meta name="description" content="Work out your take-home pay in Scotland with Scottish Income Tax rates, as an employee or a contractor, and see how it compares with England.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://mynetpay.uk/scotland">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="w">
+<nav aria-label="Calculators"><a href="./">UK calculator</a><a href="scotland.html" aria-current=page>Scotland</a></nav>
+<h1>What is my take home pay in Scotland?</h1>
+<p id="sum"></p>
+<div id="big"></div><p style="margin:-4px 0 10px;font-size:19px">take-home pay a year</p>
+<div class="also"><span><b id="mon"></b> a month</span><span><b id="wk"></b> a week</span></div>
+</div>
+<svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#5d2f6c" d="M0 110C110 85 170 30 260 28C340 26 390 95 480 92C580 88 640 10 740 8C850 6 900 88 1000 84C1080 80 1130 50 1200 44V200H0Z"/>
+<path fill="#4f275d" d="M740 8C850 6 900 88 1000 84C940 120 850 90 800 60C780 45 760 25 740 8ZM260 28C340 26 390 95 480 92C420 118 350 95 310 65C290 52 275 40 260 28Z"/>
+<path fill="#7b3a8f" d="M0 150C140 90 260 96 380 130C520 170 640 90 800 104C950 118 1060 150 1200 100V200H0Z"/>
+<path fill="#a35bb5" d="M0 178C180 135 330 165 520 172C740 180 900 140 1200 165V200H0Z"/>
+</svg>
+</header>
+
+<div id="bar"><div class="w"><span><b id="b1"></b> a year</span><span><b id="b2"></b> a month</span></div></div>
+<section><div class="w">
+<h2>Your pay details</h2>
+<p style="margin-bottom:0;color:var(--soft)">Example figures are filled in. Change them to yours and the result updates as you type.</p>
+<form id="f" autocomplete="off">
+<input type="hidden" id="home" value="S">
+<div><label for="mode">How are you paid?</label><select id="mode"><option value="e">Employed</option><option value="i">Contractor - Inside IR35</option><option value="o">Contractor - Outside IR35</option></select><small id="hm"></small></div>
+<div><label for="year">Tax year</label><select id="year"></select><small id="hy"></small></div>
+<div data-m="e"><label for="gross">Gross income a year (£)</label><input id="gross" inputmode="decimal" value="100,000" aria-describedby="eg"><small class="err" id="eg" role="alert"></small></div>
+<div><label for="code">Tax code (optional)</label><input id="code" placeholder="For example S1257L" autocapitalize="characters" spellcheck="false" aria-describedby="hc ec"><small id="hc">On your payslip. Leave blank to use the standard Personal Allowance.</small><small class="err" id="ec" role="alert"></small></div>
+<div data-m="io"><label for="rate">Contract rate (£, before VAT)</label><div class="pair"><input id="rate" inputmode="decimal" value="400" aria-describedby="er"><select id="rtype" aria-label="Rate type"><option value="d">a day</option><option value="h">an hour</option></select></div><small class="err" id="er" role="alert"></small></div>
+<div data-m="io"><label for="days" id="ld">Days worked a week</label><input id="days" inputmode="decimal" value="5"><label for="hours" id="lh">Hours worked a week</label><input id="hours" inputmode="decimal" value="37.5"><small class="err" id="et" role="alert"></small></div>
+<div data-m="io"><label for="weeks">Weeks worked a year</label><input id="weeks" inputmode="decimal" value="44" aria-describedby="ew"><small>Leave out holidays, sickness and gaps between contracts.</small><small class="err" id="ew" role="alert"></small></div>
+<div data-m="o"><label for="exp">Company expenses a year (£)</label><input id="exp" inputmode="decimal" value="3,000" aria-describedby="ex"><small>For example accountancy, insurance and travel.</small><small class="err" id="ex" role="alert"></small></div>
+<div data-m="o"><label for="sal">Director’s salary a year (£)</label><input id="sal" inputmode="decimal" value="12,570" aria-describedby="es"><small>What your company pays you through PAYE, before tax.</small><small class="err" id="es" role="alert"></small></div>
+<div data-m="i"><label for="fee">Umbrella company fee a week (£)</label><input id="fee" inputmode="decimal" value="25" aria-describedby="ef"><small>Also called the margin. Enter 0 if you are not using one.</small><small class="err" id="ef" role="alert"></small></div>
+<div data-m="io"><label for="cpen">Pension contributions a year (£)</label><input id="cpen" inputmode="decimal" value="0" aria-describedby="ec2"><small>Paid straight from the contract income by your own or the umbrella company.</small><small class="err" id="ec2" role="alert"></small></div>
+<div data-m="io"><label for="oth">Other income a year (£)</label><input id="oth" inputmode="decimal" value="0" aria-describedby="eo"><small>Another job or a pension. It affects your tax but is not added to your take-home pay here.</small><small class="err" id="eo" role="alert"></small></div>
+<div data-m="o"><label for="split">Your share of the dividends (%)</label><input id="split" inputmode="decimal" value="100" aria-describedby="ed"><small>100 if you are the only shareholder.</small><small class="err" id="ed" role="alert"></small></div>
+<div data-m="e"><label for="pen">Pension contribution</label><div class="pair"><input id="pen" inputmode="decimal" value="6" aria-describedby="ep"><select id="unit" aria-label="Pension contribution unit"><option value="pc">% of pay</option><option value="gbp">£ a year</option></select></div><small class="err" id="ep" role="alert"></small></div>
+<div data-m="e"><label for="how">How your pension is taken</label><select id="how"><option value="net">From pay, before tax</option><option value="sac">Salary sacrifice</option></select><small>Salary sacrifice also lowers your National Insurance and loan repayments. Your payslip or employer can confirm which you have.</small></div>
+<div><label for="loan">Student loan</label><select id="loan"><option value="">No student loan</option><option value="1">Plan 1</option><option value="2">Plan 2</option><option value="4">Plan 4 (Scotland)</option><option value="5">Plan 5</option></select><small id="hl"></small></div>
+<div><label class="chk" for="pg"><input type="checkbox" id="pg">I repay a postgraduate loan</label><label class="chk" for="spa"><input type="checkbox" id="spa">I am over State Pension age</label></div>
+</form>
+</div></section>
+
+<section id="cmp" style="padding-top:0" hidden><div class="w">
+<h2>Contracting or employed?</h2>
+<p id="cv"></p>
+<div class="cin">
+<div><label for="csal">Salary to compare with (£ a year)</label><input id="csal" inputmode="decimal" value="60,000" aria-describedby="e1"><small class="err" id="e1" role="alert"></small></div>
+<div><label for="cpc">Your pension contribution in that job (%)</label><input id="cpc" inputmode="decimal" value="5" aria-describedby="e2"><small class="err" id="e2" role="alert"></small></div>
+</div>
+<div id="cb"></div>
+<p id="ceq"></p>
+<p style="color:var(--soft)">Take-home pay is only part of it. A permanent job usually adds paid holiday, sick pay, an employer pension contribution and redundancy rights. Your IR35 status depends on how you work, so you cannot simply choose the better result.</p>
+</div></section>
+<section id="uk" style="padding-top:0" hidden><div class="w">
+<h2>Same pay, across the UK</h2>
+<p id="uv"></p>
+<div id="ub"></div>
+</div></section>
+<section id="res"><div class="w">
+<div class="two">
+<div><h2>Yearly breakdown</h2><dl id="dy"></dl></div>
+<div><h2>Monthly breakdown</h2><dl id="dm"></dl></div>
+</div>
+<p class="note" id="note"></p>
+</div></section>
+
+<section id="next" hidden><div class="w">
+<h2 id="nh"></h2><p id="nx"></p><p id="nn"></p>
+</div></section>
+<section><div class="w">
+<h2>Your Income Tax, band by band</h2>
+<div id="bands"></div><p id="bn"></p>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+<h2>Scotland and England at common salaries</h2>
+<table><thead><tr><th scope="col">Salary</th><th scope="col">Scotland</th><th scope="col">England</th><th scope="col">In Scotland</th></tr></thead><tbody id="tb"></tbody></table>
+<p id="tn" style="color:var(--soft)"></p>
+</div></section>
+
+<footer><div class="w">
+<h2>How this is worked out</h2>
+<ul>
+<li>It is for people whose main home is in Scotland for the whole tax year. If you live elsewhere, use the <a href="./">UK calculator</a>. The Employed option covers one job taxed through PAYE.</li>
+<li>Inside IR35 assumes you are paid through an umbrella company. Its fee, employer’s National Insurance, the Apprenticeship Levy and any pension come out of the contract rate before your gross pay. Holiday pay is included in the result.</li>
+<li>Outside IR35 assumes your own limited company, with you as its only employee, a 12-month year, no linked companies and all profit after Corporation Tax paid out as dividends.</li>
+<li>Dividends are taxed at the same UK rates and bands in every nation, including Scotland.</li>
+<li>Student and postgraduate loan repayments come out of your pay. They do not reduce your taxable income.</li>
+<li>If you are employed, leave the tax code blank and earn over £100,000 after pension contributions, your Personal Allowance falls by £1 for every £2 above that.</li>
+<li>If your pension provider claims tax relief for you (relief at source), your result will differ.</li>
+<li>Payroll rounds each payday, so your payslip can differ by a few pounds. Monthly and weekly figures are the yearly figure divided by 12 and 52.</li>
+</ul>
+<p>Rates come from HMRC, the UK Budget and the Scottish Government: <span id="src"></span>. Checked <span id="chk"></span>.</p>
+<p>This is an independent estimate, not an HMRC service or tax advice. Your figures stay in your browser and are not sent to us.</p>
+</div></footer>
+
+<script src="rates.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
