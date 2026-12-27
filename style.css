@@ -54,7 +54,8 @@ table{border-collapse:collapse;width:100%;max-width:760px;margin-top:18px}th,td{
 .care{background:var(--gorse);color:#21142a;padding:14px 0}.care p{margin:0;max-width:none}
 .guide section{padding-block:clamp(26px,3.6vw,44px)}.guide section:nth-of-type(even){background:var(--tint)}
 .guide h2+p{margin-top:12px}.guide main li{margin-bottom:9px;max-width:66ch}.guide main ul,.guide main ol{padding-left:22px}
-.toc{display:flex;flex-wrap:wrap;gap:2px 22px;padding-top:18px}.toc a{min-height:44px;display:flex;align-items:center}
+.toc{padding-top:18px}.guide .toc ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px}.guide .toc li{margin:0}.toc a{min-height:44px;display:flex;align-items:center}
+.guide .txt th,.guide .txt td{text-align:left;vertical-align:top;padding-right:14px}.guide .txt tbody th{font-weight:600}.guide .txt td:first-child{padding-left:0}
 .guide td,.guide th{font-variant-numeric:tabular-nums}.guide caption{text-align:left;font-weight:600;padding-bottom:4px}
 @media(max-width:480px){.five{font-size:13.5px}.five th,.five td{padding-inline:3px}}
 .jar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 40px;margin-top:18px}.jar div{display:block;border:0;padding:0}.jar dt{font-weight:800}.jar dd{white-space:normal}
