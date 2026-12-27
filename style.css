@@ -1,3 +1,4 @@
+@font-face{font-family:"Hanken Grotesk";src:url(hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#170e1c);--ink:light-dark(#21142a,#f3eaf6);--soft:light-dark(#655770,#b9a8c4);--line:light-dark(#d9cede,#43304f);--tint:light-dark(#f5edf7,#24172c);--deep:#43204f;--gorse:#f5c62c;--plum:light-dark(#7b3a8f,#c58bd8);--err:light-dark(#b3201c,#ff9a92)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -45,3 +46,17 @@ nav{display:flex;gap:8px 22px;flex-wrap:wrap;margin-bottom:22px}nav a{color:#fff
 #uv{font-size:clamp(20px,3vw,26px);font-weight:600;line-height:1.35;margin:14px 0 0}
 table{border-collapse:collapse;width:100%;max-width:760px;margin-top:18px}th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child{text-align:left;padding-left:0}thead th{vertical-align:bottom}
 @media(max-width:420px){table{font-size:15px}}
+
+/* Guides */
+.guide header{padding-bottom:clamp(110px,16vw,170px)}
+.guide h1{font-size:clamp(32px,6vw,54px)}
+.guide .lead{font-size:clamp(20px,2.8vw,26px);line-height:1.35;margin:14px 0 0;max-width:30em}.guide .lead b{color:var(--gorse)}
+.care{background:var(--gorse);color:#21142a;padding:14px 0}.care p{margin:0;max-width:none}
+.guide section{padding-block:clamp(26px,3.6vw,44px)}.guide section:nth-of-type(even){background:var(--tint)}
+.guide h2+p{margin-top:12px}.guide main li{margin-bottom:9px;max-width:66ch}.guide main ul,.guide main ol{padding-left:22px}
+.toc{display:flex;flex-wrap:wrap;gap:2px 22px;padding-top:18px}.toc a{min-height:44px;display:flex;align-items:center}
+.guide td,.guide th{font-variant-numeric:tabular-nums}.guide caption{text-align:left;font-weight:600;padding-bottom:4px}
+@media(max-width:480px){.five{font-size:13.5px}.five th,.five td{padding-inline:3px}}
+.jar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 40px;margin-top:18px}.jar div{display:block;border:0;padding:0}.jar dt{font-weight:800}.jar dd{white-space:normal}
+.go{display:inline-block;background:var(--deep);color:#fff;border-radius:6px;padding:13px 20px;font-weight:600;text-decoration:none}:root[data-theme=dark] .go{outline:1px solid var(--plum)}
+.legal{display:flex;flex-wrap:wrap;gap:4px 24px}.legal a{min-height:44px;display:flex;align-items:center}mark{background:#ffe27a;color:#21142a;padding:1px 6px;border-radius:3px}

@@ -75,7 +75,7 @@ function salaryFor(o,home,pc){let a=0,b=1e7;for(let i=0;i<60;i++){const m=(a+b)/
 // Tax years start on 6 April, UK time.
 function taxYear(d){const[y,m,day]=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(d).split('-').map(Number);return m>4||m===4&&day>=6?y:y-1}
 /*END*/
-{
+if(document.getElementById('f')){
 const $=i=>document.getElementById(i),fmt=n=>(n<0?'−':'')+'£'+Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}),
  whole=n=>'£'+n.toLocaleString('en-GB',{maximumFractionDigits:0}),
  num=s=>{s=s.replace(/[£,%\s]/g,'');return s===''?0:/^\d*\.?\d+$|^\d+\.$/.test(s)?+s:NaN};
